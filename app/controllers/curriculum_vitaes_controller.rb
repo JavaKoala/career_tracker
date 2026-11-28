@@ -1,6 +1,6 @@
 class CurriculumVitaesController < ApplicationController
   notifications only: %i[show new edit]
-  before_action :set_cv, only: %i[show edit]
+  before_action :set_cv, only: %i[show edit update]
 
   def show; end
 
@@ -21,7 +21,11 @@ class CurriculumVitaesController < ApplicationController
     end
   end
 
-  def update; end
+  def update
+    @cv.update(cv_params)
+
+    redirect_to curriculum_vitae_path(@cv), notice: t(:updated_resume)
+  end
 
   def destroy
     Current.user.curriculum_vitae&.destroy

@@ -3,6 +3,8 @@ require 'rails_helper'
 RSpec.describe 'Update CV', type: :system do
   let(:user) { create(:user) }
   let(:cv) { create(:curriculum_vitae, user: user) }
+  let(:name) { Faker::Name.name }
+  let(:email) { Faker::Internet.email }
 
   before do
     session = create(:session, user: user)
@@ -13,5 +15,13 @@ RSpec.describe 'Update CV', type: :system do
     visit curriculum_vitae_path(cv)
 
     click_on 'Update resume'
+    fill_in 'Name', with: name
+    fill_in 'Email', with: email
+
+    click_on 'Save'
+
+    expect(page).to have_content('Updated resume')
+    expect(cv.reload.resume['basics']['name']).to eq(name)
+    expect(cv.resume['basics']['email']).to eq(email)
   end
 end

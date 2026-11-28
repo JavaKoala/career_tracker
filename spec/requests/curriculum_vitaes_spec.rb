@@ -104,11 +104,13 @@ RSpec.describe 'CurriculumVitaes', type: :request do
     end
   end
 
-  describe 'GET /update' do
-    it 'returns http success' do
-      create(:curriculum_vitae, user: user)
-      get '/curriculum_vitaes/update'
-      expect(response).to have_http_status(:success)
+  describe 'PATCH /update/:id' do
+    let(:cv) { create(:curriculum_vitae, user: user) }
+
+    it 'redirects to' do
+      patch curriculum_vitae_path(cv), params: resume_params
+
+      expect(response).to redirect_to(curriculum_vitae_path(cv))
     end
   end
 
