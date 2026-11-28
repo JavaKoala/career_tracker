@@ -17,11 +17,10 @@ RSpec.describe 'Update CV', type: :system do
     click_on 'Update resume'
     fill_in 'Name', with: name
     fill_in 'Email', with: email
-
     click_on 'Save'
 
     expect(page).to have_content('Updated resume')
-    expect(cv.reload.resume['basics']['name']).to eq(name)
-    expect(cv.resume['basics']['email']).to eq(email)
+    expect(cv.reload.resume.dig('basics', 'name')).to eq(name)
+    expect(cv.resume.dig('basics', 'email')).to eq(email)
   end
 end
