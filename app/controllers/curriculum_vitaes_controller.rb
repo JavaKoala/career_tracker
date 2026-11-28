@@ -1,6 +1,6 @@
 class CurriculumVitaesController < ApplicationController
   notifications only: %i[show new edit]
-  before_action :set_resume, only: %i[show edit]
+  before_action :set_cv, only: %i[show edit]
 
   def show; end
 
@@ -41,7 +41,9 @@ class CurriculumVitaesController < ApplicationController
                   } })
   end
 
-  def set_resume
-    @resume = Current.user&.curriculum_vitae&.resume
+  def set_cv
+    @cv = Current.user&.curriculum_vitae
+
+    redirect_to settings_path, alert: t(:resume_does_not_exist) if @cv.blank?
   end
 end

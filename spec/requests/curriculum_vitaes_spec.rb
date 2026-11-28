@@ -43,8 +43,23 @@ RSpec.describe 'CurriculumVitaes', type: :request do
 
   describe 'GET /show' do
     it 'returns http success' do
+      create(:curriculum_vitae, user: user)
+
       get '/curriculum_vitaes/show'
+
       expect(response).to have_http_status(:success)
+    end
+
+    it 'redirects if cv does not exist' do
+      get '/curriculum_vitaes/show'
+
+      expect(response).to redirect_to(settings_path)
+    end
+
+    it 'renders flash if cv does not exist' do
+      get '/curriculum_vitaes/show'
+
+      expect(flash[:alert]).to eq('Resume does not exist')
     end
   end
 
@@ -91,6 +106,7 @@ RSpec.describe 'CurriculumVitaes', type: :request do
 
   describe 'GET /update' do
     it 'returns http success' do
+      create(:curriculum_vitae, user: user)
       get '/curriculum_vitaes/update'
       expect(response).to have_http_status(:success)
     end

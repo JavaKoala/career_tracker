@@ -1,6 +1,19 @@
 <%= render 'layouts/flash' %>
 <div class="mb-4 dark:text-white">
   <h1 class="font-bold text-4xl">CV</h1>
-  <p><%= @resume&.to_json %></p>
+  <p><%= @cv.resume.to_json %></p>
+</div>
+<div class="mb-4">
+  <%= link_to t(:update_resume),
+      edit_curriculum_vitae_path(@cv),
+      class: "rounded-md
+              px-3.5 py-1
+              bg-blue-600
+              hover:bg-blue-500
+              text-white
+              inline-block
+              font-medium
+              cursor-pointer"
+      %>
 </div>
 <%= render 'curriculum_vitaes/delete_dialog' %>
