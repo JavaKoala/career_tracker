@@ -123,8 +123,17 @@
       <% end %>
         <li data-controller="nested-json" class="ml-2 mt-2">
           <h3 class="font-semibold"><%= t(:work_history) %></h3>
-          <div data-nested-json-target="container">
-          </div>
+          <%= resume_form.fields_for :work do |work| %>
+            <div data-nested-json-target="container">
+              <% @cv.resume&.dig('work')&.each do |work_history| %>
+                <%= render "work_fields", form: work, index: SecureRandom.uuid, work_history: work_history %>
+              <% end %>
+            </div>
+
+            <template data-nested-json-target="template">
+              <%= render "work_fields", form: work, index: "new-item", work_history: { 'name' => '', 'position' => '' } %>
+            </template>
+          <% end %>
 
           <button type="button"
                   data-action="nested-json#add"
@@ -139,12 +148,6 @@
                         cursor-pointer">
                   <%= t(:add_position) %>
           </button>
-
-          <%= resume_form.fields_for :work do |work| %>
-            <template data-nested-json-target="template">
-              <%= render "work_fields", form: work, index: "new-item" %>
-            </template>
-          <% end %>
         </li>
     <% end %>
   </ul>
