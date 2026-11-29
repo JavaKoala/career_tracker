@@ -47,6 +47,7 @@
                       form: basics,
                       field: :summary,
                       field_name: t(:summary),
+                      value: @cv.resume&.dig('basics','summary'),
                       required: false
                     } %>
         <%= basics.fields_for :location do |location| %>
