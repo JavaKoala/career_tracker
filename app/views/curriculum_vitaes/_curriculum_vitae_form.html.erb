@@ -94,8 +94,17 @@
         <% end %>
         <li data-controller="nested-json" class="ml-2 mt-2">
           <h3 class="font-semibold"><%= t(:profiles) %></h3>
-          <div data-nested-json-target="container">
-          </div>
+          <%= basics.fields_for :profiles do |profile| %>
+            <div data-nested-json-target="container">
+              <% @cv.resume&.dig('basics', 'profiles')&.each do |basics_profile| %>
+                <%= render "profile_fields", form: profile, index: SecureRandom.uuid, basics_profile: basics_profile %>
+              <% end %>
+            </div>
+
+            <template data-nested-json-target="template">
+              <%= render "profile_fields", form: profile, index: "new-item", basics_profile: { 'network' => '', 'username' => '' } %>
+            </template>
+          <% end %>
 
           <button type="button"
                   data-action="nested-json#add"
@@ -110,12 +119,6 @@
                         cursor-pointer">
                   <%= t(:add_profile) %>
           </button>
-
-          <%= basics.fields_for :profiles do |profile| %>
-            <template data-nested-json-target="template">
-              <%= render "profile_fields", form: profile, index: "new-item" %>
-            </template>
-          <% end %>
         </li>
       <% end %>
         <li data-controller="nested-json" class="ml-2 mt-2">
