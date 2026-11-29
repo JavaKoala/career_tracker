@@ -121,6 +121,7 @@ en:
   interview_questions: "Interview questions"
   interview_question_not_found: "Interview question not found"
   interview_start: "Interview start"
+  invalid_resume: "Invalid resume"
   job_application_created_successfully: "Job application created successfully"
   job_application_not_found: "Job application not found"
   job_applications_exporting: "Your job applications are being exported. Check back for the download link."

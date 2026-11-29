@@ -17,14 +17,16 @@ class CurriculumVitaesController < ApplicationController
     if @cv.save
       redirect_to curriculum_vitae_path(@cv), notice: t(:created_resume)
     else
-      redirect_to new_curriculum_vitae_path, alert: @cv.errors.full_messages.join(', ')
+      redirect_to new_curriculum_vitae_path, alert: t(:invalid_resume)
     end
   end
 
   def update
-    @cv.update(cv_params)
-
-    redirect_to curriculum_vitae_path(@cv), notice: t(:updated_resume)
+    if @cv.update(cv_params)
+      redirect_to curriculum_vitae_path(@cv), notice: t(:updated_resume)
+    else
+      redirect_to edit_curriculum_vitae_path(@cv), alert: t(:invalid_resume)
+    end
   end
 
   def destroy

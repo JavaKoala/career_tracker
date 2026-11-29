@@ -92,7 +92,7 @@ RSpec.describe 'CurriculumVitaes', type: :request do
       end.to change(CurriculumVitae, :count)
     end
 
-    it 'redirects to new resume for failure' do # rubocop:disable RSpec/ExampleLength
+    it 'redirects to new resume for failure' do # rubocop:disable RSpec/ExampleLength,RSpec/MultipleExpectations
       new_cv = instance_double(CurriculumVitae, save: false,
                                                 errors: instance_double(ActiveModel::Errors, full_messages: ['error']))
       allow(CurriculumVitae).to receive(:new).and_return(new_cv)
@@ -101,6 +101,7 @@ RSpec.describe 'CurriculumVitaes', type: :request do
       post curriculum_vitaes_path, params: resume_params
 
       expect(response).to redirect_to(new_curriculum_vitae_path)
+      expect(flash[:alert]).to eq('Invalid resume')
     end
   end
 
@@ -111,6 +112,22 @@ RSpec.describe 'CurriculumVitaes', type: :request do
       patch curriculum_vitae_path(cv), params: resume_params
 
       expect(response).to redirect_to(curriculum_vitae_path(cv))
+    end
+
+    it 'redirects to edit resume for failure' do
+      resume_params[:curriculum_vitae][:resume][:basics][:email] = 'invalid'
+
+      patch curriculum_vitae_path(cv), params: resume_params
+
+      expect(response).to redirect_to(edit_curriculum_vitae_path(cv))
+    end
+
+    it 'renders flash message on failure' do
+      resume_params[:curriculum_vitae][:resume][:basics][:email] = 'invalid'
+
+      patch curriculum_vitae_path(cv), params: resume_params
+
+      expect(flash[:alert]).to eq('Invalid resume')
     end
   end
 
