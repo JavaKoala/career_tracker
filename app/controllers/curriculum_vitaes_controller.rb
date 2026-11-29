@@ -46,7 +46,7 @@ class CurriculumVitaesController < ApplicationController
   end
 
   def set_cv
-    @cv = Current.user&.curriculum_vitae
+    @cv = Current.user.curriculum_vitae
 
     redirect_to settings_path, alert: t(:resume_does_not_exist) if @cv.blank?
   end
