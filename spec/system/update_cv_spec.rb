@@ -14,6 +14,14 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
   let(:city) { Faker::Address.city }
   let(:country_code) { Faker::Address.country_code }
   let(:state) { Faker::Address.state }
+  let(:social_network1) { Faker::Lorem.word } # rubocop:disable RSpec/IndexedLet
+  let(:social_username1) { Faker::Internet.username } # rubocop:disable RSpec/IndexedLet
+  let(:social_network2) { Faker::Lorem.word } # rubocop:disable RSpec/IndexedLet
+  let(:social_username2) { Faker::Internet.username } # rubocop:disable RSpec/IndexedLet
+  let(:work_history_name1) { Faker::Company.name } # rubocop:disable RSpec/IndexedLet
+  let(:work_history_position1) { Faker::Job.title } # rubocop:disable RSpec/IndexedLet
+  let(:work_history_name2) { Faker::Company.name } # rubocop:disable RSpec/IndexedLet
+  let(:work_history_position2) { Faker::Job.title } # rubocop:disable RSpec/IndexedLet
 
   before do
     session = create(:session, user: user)
@@ -35,6 +43,16 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
     fill_in 'City', with: city
     fill_in 'Country Code', with: country_code
     fill_in 'Region', with: state
+    first('[name="curriculum_vitae[resume][basics][profiles][][network]"]').set(social_network1)
+    first('[name="curriculum_vitae[resume][basics][profiles][][username]"]').set(social_username1)
+    click_on 'Add profile'
+    all('[name="curriculum_vitae[resume][basics][profiles][][network]"]')[2].set(social_network2)
+    all('[name="curriculum_vitae[resume][basics][profiles][][username]"]')[2].set(social_username2)
+    first('[name="curriculum_vitae[resume][work][][name]"]').set(work_history_name1)
+    first('[name="curriculum_vitae[resume][work][][position]"]').set(work_history_position1)
+    click_on 'Add position'
+    all('[name="curriculum_vitae[resume][work][][name]"]')[2].set(work_history_name2)
+    all('[name="curriculum_vitae[resume][work][][position]"]')[2].set(work_history_position2)
     click_on 'Save'
 
     expect(page).to have_content('Updated resume')
@@ -49,5 +67,13 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
     expect(cv.resume.dig('basics', 'location', 'city')).to eq(city)
     expect(cv.resume.dig('basics', 'location', 'countryCode')).to eq(country_code)
     expect(cv.resume.dig('basics', 'location', 'region')).to eq(state)
+    expect(user.curriculum_vitae.resume['basics']['profiles'][0]['network']).to eq(social_network1)
+    expect(user.curriculum_vitae.resume['basics']['profiles'][0]['username']).to eq(social_username1)
+    expect(user.curriculum_vitae.resume['basics']['profiles'][2]['network']).to eq(social_network2)
+    expect(user.curriculum_vitae.resume['basics']['profiles'][2]['username']).to eq(social_username2)
+    expect(user.curriculum_vitae.resume['work'][0]['name']).to eq(work_history_name1)
+    expect(user.curriculum_vitae.resume['work'][0]['position']).to eq(work_history_position1)
+    expect(user.curriculum_vitae.resume['work'][2]['name']).to eq(work_history_name2)
+    expect(user.curriculum_vitae.resume['work'][2]['position']).to eq(work_history_position2)
   end
 end
