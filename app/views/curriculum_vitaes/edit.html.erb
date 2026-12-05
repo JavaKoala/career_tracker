@@ -1,0 +1,5 @@
+<%= render 'layouts/flash' %>
+<%= form_with model: @cv do |form| %>
+  <%= render partial: 'curriculum_vitaes/curriculum_vitae_form', locals: { form: form } %>
+  <%= render partial: 'layouts/form_components/form_button', locals: { form: form, button_text: t(:save) } %>
+<% end %>

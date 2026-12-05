@@ -43,14 +43,38 @@ RSpec.describe 'CurriculumVitaes', type: :request do
 
   describe 'GET /show' do
     it 'returns http success' do
+      create(:curriculum_vitae, user: user)
+
       get '/curriculum_vitaes/show'
+
       expect(response).to have_http_status(:success)
+    end
+
+    it 'redirects if cv does not exist' do
+      get '/curriculum_vitaes/show'
+
+      expect(response).to redirect_to(settings_path)
+    end
+
+    it 'renders flash if cv does not exist' do
+      get '/curriculum_vitaes/show'
+
+      expect(flash[:alert]).to eq('Resume does not exist')
     end
   end
 
   describe 'GET /new' do
     it 'returns http success' do
       get '/curriculum_vitaes/new'
+      expect(response).to have_http_status(:success)
+    end
+  end
+
+  describe 'GET /edit/:id/edit' do
+    let(:cv) { create(:curriculum_vitae, user: user) }
+
+    it 'returns http success' do
+      get edit_curriculum_vitae_path(cv)
       expect(response).to have_http_status(:success)
     end
   end
@@ -68,7 +92,7 @@ RSpec.describe 'CurriculumVitaes', type: :request do
       end.to change(CurriculumVitae, :count)
     end
 
-    it 'redirects to new resume for failure' do # rubocop:disable RSpec/ExampleLength
+    it 'redirects to new resume for failure' do # rubocop:disable RSpec/ExampleLength,RSpec/MultipleExpectations
       new_cv = instance_double(CurriculumVitae, save: false,
                                                 errors: instance_double(ActiveModel::Errors, full_messages: ['error']))
       allow(CurriculumVitae).to receive(:new).and_return(new_cv)
@@ -77,13 +101,33 @@ RSpec.describe 'CurriculumVitaes', type: :request do
       post curriculum_vitaes_path, params: resume_params
 
       expect(response).to redirect_to(new_curriculum_vitae_path)
+      expect(flash[:alert]).to eq('Invalid resume')
     end
   end
 
-  describe 'GET /update' do
-    it 'returns http success' do
-      get '/curriculum_vitaes/update'
-      expect(response).to have_http_status(:success)
+  describe 'PATCH /update/:id' do
+    let(:cv) { create(:curriculum_vitae, user: user) }
+
+    it 'redirects to' do
+      patch curriculum_vitae_path(cv), params: resume_params
+
+      expect(response).to redirect_to(curriculum_vitae_path(cv))
+    end
+
+    it 'redirects to edit resume for failure' do
+      resume_params[:curriculum_vitae][:resume][:basics][:email] = 'invalid'
+
+      patch curriculum_vitae_path(cv), params: resume_params
+
+      expect(response).to redirect_to(edit_curriculum_vitae_path(cv))
+    end
+
+    it 'renders flash message on failure' do
+      resume_params[:curriculum_vitae][:resume][:basics][:email] = 'invalid'
+
+      patch curriculum_vitae_path(cv), params: resume_params
+
+      expect(flash[:alert]).to eq('Invalid resume')
     end
   end
 

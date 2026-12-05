@@ -3,7 +3,7 @@
     <li>
       <%= label_tag "name-#{index}", t(:name) %>
       <%= text_field_tag 'curriculum_vitae[resume][work][][name]',
-                        '',
+                        work_history['name'],
                         id: "name-#{index}",
                         class: 'shadow
                                 appearance-none
@@ -20,7 +20,7 @@
     <li>
       <%= label_tag "position-#{index}", t(:position) %>
       <%= text_field_tag 'curriculum_vitae[resume][work][][position]',
-                         '',
+                         work_history['position'],
                          id: "position-#{index}",
                          class: 'shadow
                                  appearance-none

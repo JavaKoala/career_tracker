@@ -3,7 +3,7 @@
     <li>
       <%= label_tag "network-#{index}", t(:network) %>
       <%= text_field_tag 'curriculum_vitae[resume][basics][profiles][][network]',
-                         '',
+                         basics_profile['network'],
                          id: "network-#{index}",
                          class: 'shadow
                                  appearance-none
@@ -20,7 +20,7 @@
     <li>
       <%= label_tag "username-#{index}", t(:username) %>
       <%= text_field_tag 'curriculum_vitae[resume][basics][profiles][][username]',
-                         '',
+                         basics_profile['username'],
                          id: "username-#{index}",
                          class: 'shadow
                                  appearance-none

@@ -1,13 +1,14 @@
 class CurriculumVitaesController < ApplicationController
-  notifications only: %i[show new]
+  notifications only: %i[show new edit]
+  before_action :set_cv, only: %i[show edit update]
 
-  def show
-    @resume = Current.user&.curriculum_vitae&.resume
-  end
+  def show; end
 
   def new
     @cv = CurriculumVitae.new
   end
+
+  def edit; end
 
   def create
     @cv = CurriculumVitae.new(cv_params)
@@ -16,11 +17,17 @@ class CurriculumVitaesController < ApplicationController
     if @cv.save
       redirect_to curriculum_vitae_path(@cv), notice: t(:created_resume)
     else
-      redirect_to new_curriculum_vitae_path, alert: @cv.errors.full_messages.join(', ')
+      redirect_to new_curriculum_vitae_path, alert: t(:invalid_resume)
     end
   end
 
-  def update; end
+  def update
+    if @cv.update(cv_params)
+      redirect_to curriculum_vitae_path(@cv), notice: t(:updated_resume)
+    else
+      redirect_to edit_curriculum_vitae_path(@cv), alert: t(:invalid_resume)
+    end
+  end
 
   def destroy
     Current.user.curriculum_vitae&.destroy
@@ -38,5 +45,11 @@ class CurriculumVitaesController < ApplicationController
                              }, profiles: [%i[network username]]],
                     work: [%i[name position]]
                   } })
+  end
+
+  def set_cv
+    @cv = Current.user.curriculum_vitae
+
+    redirect_to settings_path, alert: t(:resume_does_not_exist) if @cv.blank?
   end
 end
