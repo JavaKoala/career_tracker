@@ -26,7 +26,7 @@
                       value: @cv.resume&.dig('basics','image'),
                       required: false
                     } %>
-        <%= render partial: 'layouts/form_components/text_field',
+        <%= render partial: 'layouts/form_components/email_field',
                     locals: {
                       form: basics,
                       field: :email,
