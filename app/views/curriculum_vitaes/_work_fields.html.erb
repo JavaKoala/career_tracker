@@ -35,10 +35,10 @@
                                  focus:border-blue-700' %>
     </li>
     <li>
-      <%= label_tag "location-#{index}", t(:location) %>
+      <%= label_tag "description-#{index}", t(:description) %>
       <%= text_field_tag 'curriculum_vitae[resume][work][][description]',
-                         work_history['location'],
-                         id: "location-#{index}",
+                         work_history['description'],
+                         id: "description-#{index}",
                          class: 'shadow
                                  appearance-none
                                  border
