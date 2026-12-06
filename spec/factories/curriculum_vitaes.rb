@@ -36,11 +36,25 @@ FactoryBot.define do
           'work' => [
             {
               'name' => Faker::Company.name,
-              'position' => Faker::Company.name
+              'location' => Faker::Address.full_address,
+              'description' => Faker::Company.catch_phrase,
+              'position' => Faker::Job.title,
+              'url' => Faker::Internet.url(host: 'example.com'),
+              'startDate' => Faker::Date.in_date_period(year: 2020).iso8601,
+              'endDate' => Faker::Date.in_date_period.iso8601,
+              'summary' => Faker::Lorem.paragraph(sentence_count: 2),
+              'highlights' => Faker::Lorem.sentences
             },
             {
               'name' => Faker::Company.name,
-              'position' => Faker::Company.name
+              'location' => Faker::Address.full_address,
+              'description' => Faker::Company.catch_phrase,
+              'position' => Faker::Job.title,
+              'url' => Faker::Internet.url(host: 'example.com'),
+              'startDate' => Faker::Date.in_date_period(year: 2020).iso8601,
+              'endDate' => Faker::Date.in_date_period.iso8601,
+              'summary' => Faker::Lorem.paragraph(sentence_count: 2),
+              'highlights' => Faker::Lorem.sentences
             }
           ]
         }

@@ -20,8 +20,10 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
   let(:social_username2) { Faker::Internet.username } # rubocop:disable RSpec/IndexedLet
   let(:social_url2) { Faker::Internet.url(host: 'example.com') } # rubocop:disable RSpec/IndexedLet
   let(:work_history_name1) { Faker::Company.name } # rubocop:disable RSpec/IndexedLet
+  let(:work_history_location1) { Faker::Address.full_address } # rubocop:disable RSpec/IndexedLet
   let(:work_history_position1) { Faker::Job.title } # rubocop:disable RSpec/IndexedLet
   let(:work_history_name2) { Faker::Company.name } # rubocop:disable RSpec/IndexedLet
+  let(:work_history_location2) { Faker::Address.full_address } # rubocop:disable RSpec/IndexedLet
   let(:work_history_position2) { Faker::Job.title } # rubocop:disable RSpec/IndexedLet
 
   before do
@@ -56,9 +58,11 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
     all('[name="curriculum_vitae[resume][basics][profiles][][url]"]')[1].set(social_url2)
     click_on 'Add position'
     find('[name="curriculum_vitae[resume][work][][name]"]').set(work_history_name1)
+    find('[name="curriculum_vitae[resume][work][][location]"]').set(work_history_location1)
     find('[name="curriculum_vitae[resume][work][][position]"]').set(work_history_position1)
     click_on 'Add position'
     all('[name="curriculum_vitae[resume][work][][name]"]')[1].set(work_history_name2)
+    all('[name="curriculum_vitae[resume][work][][location]"]')[1].set(work_history_location2)
     all('[name="curriculum_vitae[resume][work][][position]"]')[1].set(work_history_position2)
 
     expect do
@@ -85,8 +89,10 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
     expect(user.curriculum_vitae.resume['basics']['profiles'][1]['username']).to eq(social_username2)
     expect(user.curriculum_vitae.resume['basics']['profiles'][1]['url']).to eq(social_url2)
     expect(user.curriculum_vitae.resume['work'][0]['name']).to eq(work_history_name1)
+    expect(user.curriculum_vitae.resume['work'][0]['location']).to eq(work_history_location1)
     expect(user.curriculum_vitae.resume['work'][0]['position']).to eq(work_history_position1)
     expect(user.curriculum_vitae.resume['work'][1]['name']).to eq(work_history_name2)
+    expect(user.curriculum_vitae.resume['work'][1]['location']).to eq(work_history_location2)
     expect(user.curriculum_vitae.resume['work'][1]['position']).to eq(work_history_position2)
   end
 end
