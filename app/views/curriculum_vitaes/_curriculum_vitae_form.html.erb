@@ -18,7 +18,7 @@
                       value: @cv.resume&.dig('basics','label'),
                       required: false
                     } %>
-        <%= render partial: 'layouts/form_components/text_field',
+        <%= render partial: 'layouts/form_components/url_field',
                     locals: {
                       form: basics,
                       field: :image,
