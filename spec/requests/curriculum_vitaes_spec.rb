@@ -98,6 +98,12 @@ RSpec.describe 'CurriculumVitaes', type: :request do
       end.to change(CurriculumVitae, :count)
     end
 
+    it 'creates a new resume with minimal params' do
+      expect do
+        post curriculum_vitaes_path, params: { curriculum_vitae: { resume: { basics: { name: 'John Doe' } } } }
+      end.to change(CurriculumVitae, :count)
+    end
+
     it 'redirects to new resume for failure' do # rubocop:disable RSpec/ExampleLength,RSpec/MultipleExpectations
       new_cv = instance_double(CurriculumVitae, save: false,
                                                 errors: instance_double(ActiveModel::Errors, full_messages: ['error']))
