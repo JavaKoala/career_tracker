@@ -16,8 +16,10 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
   let(:state) { Faker::Address.state }
   let(:social_network1) { Faker::Lorem.word } # rubocop:disable RSpec/IndexedLet
   let(:social_username1) { Faker::Internet.username } # rubocop:disable RSpec/IndexedLet
+  let(:social_url1) { Faker::Internet.url(host: 'example.com') } # rubocop:disable RSpec/IndexedLet
   let(:social_network2) { Faker::Lorem.word } # rubocop:disable RSpec/IndexedLet
   let(:social_username2) { Faker::Internet.username } # rubocop:disable RSpec/IndexedLet
+  let(:social_url2) { Faker::Internet.url(host: 'example.com') } # rubocop:disable RSpec/IndexedLet
   let(:work_history_name1) { Faker::Company.name } # rubocop:disable RSpec/IndexedLet
   let(:work_history_position1) { Faker::Job.title } # rubocop:disable RSpec/IndexedLet
   let(:work_history_name2) { Faker::Company.name } # rubocop:disable RSpec/IndexedLet
@@ -45,9 +47,11 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
     fill_in 'Region', with: state
     first('[name="curriculum_vitae[resume][basics][profiles][][network]"]').set(social_network1)
     first('[name="curriculum_vitae[resume][basics][profiles][][username]"]').set(social_username1)
+    first('[name="curriculum_vitae[resume][basics][profiles][][url]"]').set(social_url1)
     click_on 'Add profile'
     all('[name="curriculum_vitae[resume][basics][profiles][][network]"]')[2].set(social_network2)
     all('[name="curriculum_vitae[resume][basics][profiles][][username]"]')[2].set(social_username2)
+    all('[name="curriculum_vitae[resume][basics][profiles][][url]"]')[2].set(social_url2)
     first('[name="curriculum_vitae[resume][work][][name]"]').set(work_history_name1)
     first('[name="curriculum_vitae[resume][work][][position]"]').set(work_history_position1)
     click_on 'Add position'
@@ -69,8 +73,10 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
     expect(cv.resume.dig('basics', 'location', 'region')).to eq(state)
     expect(user.curriculum_vitae.resume['basics']['profiles'][0]['network']).to eq(social_network1)
     expect(user.curriculum_vitae.resume['basics']['profiles'][0]['username']).to eq(social_username1)
+    expect(user.curriculum_vitae.resume['basics']['profiles'][0]['url']).to eq(social_url1)
     expect(user.curriculum_vitae.resume['basics']['profiles'][2]['network']).to eq(social_network2)
     expect(user.curriculum_vitae.resume['basics']['profiles'][2]['username']).to eq(social_username2)
+    expect(user.curriculum_vitae.resume['basics']['profiles'][2]['url']).to eq(social_url2)
     expect(user.curriculum_vitae.resume['work'][0]['name']).to eq(work_history_name1)
     expect(user.curriculum_vitae.resume['work'][0]['position']).to eq(work_history_position1)
     expect(user.curriculum_vitae.resume['work'][2]['name']).to eq(work_history_name2)

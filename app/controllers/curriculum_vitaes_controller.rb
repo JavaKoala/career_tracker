@@ -11,7 +11,7 @@ class CurriculumVitaesController < ApplicationController
   def edit; end
 
   def create
-    @cv = CurriculumVitae.new(cv_params)
+    @cv = CurriculumVitae.new(compacted_params)
     @cv.user = Current.user
 
     if @cv.save
@@ -22,7 +22,7 @@ class CurriculumVitaesController < ApplicationController
   end
 
   def update
-    if @cv.update(cv_params)
+    if @cv.update(compacted_params)
       redirect_to curriculum_vitae_path(@cv), notice: t(:updated_resume)
     else
       redirect_to edit_curriculum_vitae_path(@cv), alert: t(:invalid_resume)
@@ -42,7 +42,7 @@ class CurriculumVitaesController < ApplicationController
                     basics: [:name, :label, :image, :email, :phone, :summary,
                              {
                                location: %i[address postalCode city countryCode region]
-                             }, profiles: [%i[network username]]],
+                             }, profiles: [%i[network username url]]],
                     work: [%i[name position]]
                   } })
   end
@@ -51,5 +51,11 @@ class CurriculumVitaesController < ApplicationController
     @cv = Current.user.curriculum_vitae
 
     redirect_to settings_path, alert: t(:resume_does_not_exist) if @cv.blank?
+  end
+
+  def compacted_params
+    cv_compacted_params = cv_params
+    cv_compacted_params.dig(:resume, :basics, :profiles)&.each(&:compact_blank!)
+    cv_compacted_params
   end
 end

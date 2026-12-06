@@ -23,7 +23,13 @@ RSpec.describe 'CurriculumVitaes', type: :request do
             profiles: [
               {
                 network: 'Twitter',
-                username: 'John'
+                username: 'John',
+                url: 'https://example.com'
+              },
+              {
+                network: 'Facebook',
+                username: 'John',
+                url: ''
               }
             ]
           },
