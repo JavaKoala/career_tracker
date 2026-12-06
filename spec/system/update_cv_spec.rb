@@ -24,10 +24,12 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
   let(:work_history_location1) { Faker::Address.full_address } # rubocop:disable RSpec/IndexedLet
   let(:work_history_description1) { Faker::Company.catch_phrase } # rubocop:disable RSpec/IndexedLet
   let(:work_history_position1) { Faker::Job.title } # rubocop:disable RSpec/IndexedLet
+  let(:work_history_url1) { Faker::Internet.url(host: 'example.com') } # rubocop:disable RSpec/IndexedLet
   let(:work_history_name2) { Faker::Company.name } # rubocop:disable RSpec/IndexedLet
   let(:work_history_location2) { Faker::Address.full_address } # rubocop:disable RSpec/IndexedLet
   let(:work_history_description2) { Faker::Company.catch_phrase } # rubocop:disable RSpec/IndexedLet
   let(:work_history_position2) { Faker::Job.title } # rubocop:disable RSpec/IndexedLet
+  let(:work_history_url2) { Faker::Internet.url(host: 'example.com') } # rubocop:disable RSpec/IndexedLet
 
   before do
     session = create(:session, user: user)
@@ -60,11 +62,13 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
     first('[name="curriculum_vitae[resume][work][][location]"]').set(work_history_location1)
     first('[name="curriculum_vitae[resume][work][][description]"]').set(work_history_description1)
     first('[name="curriculum_vitae[resume][work][][position]"]').set(work_history_position1)
+    first('[name="curriculum_vitae[resume][work][][url]"]').set(work_history_url1)
     click_on 'Add position'
     all('[name="curriculum_vitae[resume][work][][name]"]')[2].set(work_history_name2)
     all('[name="curriculum_vitae[resume][work][][location]"]')[2].set(work_history_location2)
     all('[name="curriculum_vitae[resume][work][][description]"]')[2].set(work_history_description2)
     all('[name="curriculum_vitae[resume][work][][position]"]')[2].set(work_history_position2)
+    all('[name="curriculum_vitae[resume][work][][url]"]')[2].set(work_history_url2)
     click_on 'Save'
 
     expect(page).to have_content('Updated resume')
@@ -89,9 +93,11 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
     expect(user.curriculum_vitae.resume['work'][0]['location']).to eq(work_history_location1)
     expect(user.curriculum_vitae.resume['work'][0]['description']).to eq(work_history_description1)
     expect(user.curriculum_vitae.resume['work'][0]['position']).to eq(work_history_position1)
+    expect(user.curriculum_vitae.resume['work'][0]['url']).to eq(work_history_url1)
     expect(user.curriculum_vitae.resume['work'][2]['name']).to eq(work_history_name2)
     expect(user.curriculum_vitae.resume['work'][2]['location']).to eq(work_history_location2)
     expect(user.curriculum_vitae.resume['work'][2]['description']).to eq(work_history_description2)
     expect(user.curriculum_vitae.resume['work'][2]['position']).to eq(work_history_position2)
+    expect(user.curriculum_vitae.resume['work'][2]['url']).to eq(work_history_url2)
   end
 end

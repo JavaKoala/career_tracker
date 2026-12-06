@@ -23,10 +23,12 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
   let(:work_history_location1) { Faker::Address.full_address } # rubocop:disable RSpec/IndexedLet
   let(:work_history_description1) { Faker::Company.catch_phrase } # rubocop:disable RSpec/IndexedLet
   let(:work_history_position1) { Faker::Job.title } # rubocop:disable RSpec/IndexedLet
+  let(:work_history_url1) { Faker::Internet.url(host: 'example.com') } # rubocop:disable RSpec/IndexedLet
   let(:work_history_name2) { Faker::Company.name } # rubocop:disable RSpec/IndexedLet
   let(:work_history_location2) { Faker::Address.full_address } # rubocop:disable RSpec/IndexedLet
   let(:work_history_description2) { Faker::Company.catch_phrase } # rubocop:disable RSpec/IndexedLet
   let(:work_history_position2) { Faker::Job.title } # rubocop:disable RSpec/IndexedLet
+  let(:work_history_url2) { Faker::Internet.url(host: 'example.com') } # rubocop:disable RSpec/IndexedLet
 
   before do
     session = create(:session, user: user)
@@ -63,11 +65,13 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
     find('[name="curriculum_vitae[resume][work][][location]"]').set(work_history_location1)
     find('[name="curriculum_vitae[resume][work][][description]"]').set(work_history_description1)
     find('[name="curriculum_vitae[resume][work][][position]"]').set(work_history_position1)
+    find('[name="curriculum_vitae[resume][work][][url]"]').set(work_history_url1)
     click_on 'Add position'
     all('[name="curriculum_vitae[resume][work][][name]"]')[1].set(work_history_name2)
     all('[name="curriculum_vitae[resume][work][][location]"]')[1].set(work_history_location2)
     all('[name="curriculum_vitae[resume][work][][description]"]')[1].set(work_history_description2)
     all('[name="curriculum_vitae[resume][work][][position]"]')[1].set(work_history_position2)
+    all('[name="curriculum_vitae[resume][work][][url]"]')[1].set(work_history_url2)
 
     expect do
       click_on 'Create resume'
@@ -96,9 +100,11 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
     expect(user.curriculum_vitae.resume['work'][0]['location']).to eq(work_history_location1)
     expect(user.curriculum_vitae.resume['work'][0]['description']).to eq(work_history_description1)
     expect(user.curriculum_vitae.resume['work'][0]['position']).to eq(work_history_position1)
+    expect(user.curriculum_vitae.resume['work'][0]['url']).to eq(work_history_url1)
     expect(user.curriculum_vitae.resume['work'][1]['name']).to eq(work_history_name2)
     expect(user.curriculum_vitae.resume['work'][1]['location']).to eq(work_history_location2)
     expect(user.curriculum_vitae.resume['work'][1]['description']).to eq(work_history_description2)
     expect(user.curriculum_vitae.resume['work'][1]['position']).to eq(work_history_position2)
+    expect(user.curriculum_vitae.resume['work'][1]['url']).to eq(work_history_url2)
   end
 end

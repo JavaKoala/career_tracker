@@ -33,19 +33,32 @@ RSpec.describe 'CurriculumVitaes', type: :request do
               }
             ]
           },
-          work: [{
-            name: 'Company',
-            location: ' Menlo Park, CA',
-            description: 'Social Media Company',
-            position: 'President',
-            url: 'http://facebook.example.com',
-            startDate: '2025-12-06',
-            endDate: '2026-12-06',
-            summary: 'Position summary',
-            highlights: [
-              'Build an algorithm for artist to detect if their music was violating copy right infringement laws'
-            ]
-          }]
+          work: [
+            {
+              name: 'Company',
+              location: ' Menlo Park, CA',
+              description: 'Social Media Company',
+              position: 'President',
+              url: 'http://facebook.example.com',
+              startDate: '2025-12-06',
+              endDate: '2026-12-06',
+              summary: 'Position summary',
+              highlights: [
+                'Build an algorithm for artist to detect if their music was violating copy right infringement laws'
+              ]
+            },
+            {
+              name: 'Company 1',
+              location: 'New York',
+              description: 'Architecture',
+              position: 'CFO',
+              url: '',
+              startDate: '2025-05-06',
+              endDate: '2026-06-06',
+              summary: 'Position summary 1',
+              highlights: []
+            }
+          ]
         }
       }
     }
