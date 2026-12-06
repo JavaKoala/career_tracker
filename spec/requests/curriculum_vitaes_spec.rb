@@ -35,7 +35,16 @@ RSpec.describe 'CurriculumVitaes', type: :request do
           },
           work: [{
             name: 'Company',
-            position: 'President'
+            location: ' Menlo Park, CA',
+            description: 'Social Media Company',
+            position: 'President',
+            url: 'http://facebook.example.com',
+            startDate: '2025-12-06',
+            endDate: '2026-12-06',
+            summary: 'Position summary',
+            highlights: [
+              'Build an algorithm for artist to detect if their music was violating copy right infringement laws'
+            ]
           }]
         }
       }
