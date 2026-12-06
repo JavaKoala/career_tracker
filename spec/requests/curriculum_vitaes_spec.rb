@@ -23,7 +23,13 @@ RSpec.describe 'CurriculumVitaes', type: :request do
             profiles: [
               {
                 network: 'Twitter',
-                username: 'John'
+                username: 'John',
+                url: 'https://example.com'
+              },
+              {
+                network: 'Facebook',
+                username: 'John',
+                url: ''
               }
             ]
           },
@@ -89,6 +95,12 @@ RSpec.describe 'CurriculumVitaes', type: :request do
     it 'creates a new resume' do
       expect do
         post curriculum_vitaes_path, params: resume_params
+      end.to change(CurriculumVitae, :count)
+    end
+
+    it 'creates a new resume with minimal params' do
+      expect do
+        post curriculum_vitaes_path, params: { curriculum_vitae: { resume: { basics: { name: 'John Doe' } } } }
       end.to change(CurriculumVitae, :count)
     end
 

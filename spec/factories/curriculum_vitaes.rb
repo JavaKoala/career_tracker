@@ -23,11 +23,13 @@ FactoryBot.define do
             'profiles' => [
               {
                 'network' => Faker::Lorem.word,
-                'username' => Faker::Internet.username
+                'username' => Faker::Internet.username,
+                'url' => Faker::Internet.url(host: 'example.com')
               },
               {
                 'network' => Faker::Lorem.word,
-                'username' => Faker::Internet.username
+                'username' => Faker::Internet.username,
+                'url' => Faker::Internet.url(host: 'example.com')
               }
             ]
           },
