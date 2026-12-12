@@ -131,7 +131,12 @@
             </div>
 
             <template data-nested-json-target="template">
-              <%= render "work_fields", form: work, index: "new-item", work_history: { 'name' => '', 'location' => '', 'position' => '' } %>
+              <%= render "work_fields", form: work, index: "new-item", work_history:
+                {
+                  'name' => '', 'location' => '', 'description' => '', 'position' => '',
+                  'url' => '', 'startDate' => '', 'endDate' => '', 'summary' => ''
+                }
+              %>
             </template>
           <% end %>
 
