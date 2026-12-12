@@ -96,6 +96,7 @@ en:
   edit: "Edit"
   email: "Email"
   email_address: "Email address"
+  end_date: "End date"
   enter_email: "Enter your email address"
   enter_password: "Enter your password"
   existing_interviewer: "Existing interviewer"
