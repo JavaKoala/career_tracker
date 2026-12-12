@@ -170,6 +170,7 @@ en:
   sign_out: "Sign out"
   source: "Source"
   state: "State"
+  start_date: "Start date"
   steps_due_today: "Steps due today"
   summary: "Summary"
   try_again_later: "Try again later."
