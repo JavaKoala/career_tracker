@@ -43,7 +43,8 @@ class CurriculumVitaesController < ApplicationController
                              {
                                location: %i[address postalCode city countryCode region]
                              }, profiles: [%i[network username url]]],
-                    work: [%i[name location description position url startDate endDate summary]]
+                    work: [[:name, :location, :description, :position, :url, :startDate, :endDate, :summary,
+                            { highlights: [] }]]
                   } })
   end
 

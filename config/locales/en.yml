@@ -108,6 +108,8 @@ en:
   generate_cover_letter_with_ai: "Generate cover letter with AI"
   generate_interview_questions_with_ai: "Generate interview questions with AI"
   hello: "Hello world"
+  highlights: "Highlights"
+  highlight: "Highlight"
   home: "Home"
   hybrid: "Hybrid"
   image: "Image"
