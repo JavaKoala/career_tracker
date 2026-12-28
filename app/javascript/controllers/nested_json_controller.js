@@ -2,7 +2,6 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["container", "template"]
-  // Nested templates need their own placeholder, otherwise adding the outer item also replaces the inner one.
   static values = { placeholder: { type: String, default: "new-item" } }
 
   add(event) {
