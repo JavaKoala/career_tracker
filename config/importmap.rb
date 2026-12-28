@@ -8,3 +8,4 @@ pin_all_from 'app/javascript/controllers', under: 'controllers'
 pin 'trix'
 pin '@rails/actiontext', to: 'actiontext.esm.js'
 pin '@stimulus-components/auto-submit', to: '@stimulus-components--auto-submit.js' # @6.0.0
+pin 'uuid' # @14.0.3

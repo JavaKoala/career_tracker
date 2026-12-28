@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { v4 as uuidv4 } from 'uuid'
 
 export default class extends Controller {
   static targets = ["container", "template"]
@@ -7,7 +8,7 @@ export default class extends Controller {
   add(event) {
     event.preventDefault()
 
-    const uniqueId = crypto.randomUUID()
+    const uniqueId = uuidv4()
     const content = this.templateTarget.innerHTML.replaceAll(this.placeholderValue, uniqueId)
 
     this.containerTarget.insertAdjacentHTML("beforeend", content)
