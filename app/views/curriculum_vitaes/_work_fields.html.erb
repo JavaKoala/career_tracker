@@ -141,12 +141,12 @@
       <%= form.fields_for :highlights do |work_highlight| %>
         <div data-nested-json-target="container">
           <% work_history['highlights']&.each do |highlight| %>
-            <%= render "work_highlight_fields", form: work_highlight, index: SecureRandom.uuid, highlight: highlight %>
+            <%= render 'work_highlight_fields', form: work_highlight, index: SecureRandom.uuid, highlight: highlight %>
           <% end %>
         </div>
 
         <template data-nested-json-target="template">
-          <%= render "work_highlight_fields", form: work_highlight, index: "new-highlight", highlight: "" %>
+          <%= render 'work_highlight_fields', form: work_highlight, index: 'new-highlight', highlight: "" %>
         </template>
       <% end %>
 

@@ -27,6 +27,8 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
   let(:work_history_start_date1) { Faker::Date.in_date_period(year: 2020) } # rubocop:disable RSpec/IndexedLet
   let(:work_history_end_date1) { Faker::Date.in_date_period(year: 2020) } # rubocop:disable RSpec/IndexedLet
   let(:work_history_end_summary1) { Faker::Lorem.paragraph(sentence_count: 2) } # rubocop:disable RSpec/IndexedLet
+  let(:work_highlight1) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
+  let(:work_highlight2) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
   let(:work_history_name2) { Faker::Company.name } # rubocop:disable RSpec/IndexedLet
   let(:work_history_location2) { Faker::Address.full_address } # rubocop:disable RSpec/IndexedLet
   let(:work_history_description2) { Faker::Company.catch_phrase } # rubocop:disable RSpec/IndexedLet
@@ -35,8 +37,6 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
   let(:work_history_start_date2) { Faker::Date.in_date_period } # rubocop:disable RSpec/IndexedLet
   let(:work_history_end_date2) { Faker::Date.in_date_period } # rubocop:disable RSpec/IndexedLet
   let(:work_history_end_summary2) { Faker::Lorem.paragraph(sentence_count: 2) } # rubocop:disable RSpec/IndexedLet
-  let(:work_highlight1) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
-  let(:work_highlight2) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
   let(:work_highlight3) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
   let(:work_highlight4) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
 
