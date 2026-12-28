@@ -43,7 +43,8 @@ class CurriculumVitaesController < ApplicationController
                              {
                                location: %i[address postalCode city countryCode region]
                              }, profiles: [%i[network username url]]],
-                    work: [%i[name position]]
+                    work: [[:name, :location, :description, :position, :url, :startDate, :endDate, :summary,
+                            { highlights: [] }]]
                   } })
   end
 
@@ -56,6 +57,7 @@ class CurriculumVitaesController < ApplicationController
   def compacted_params
     cv_compacted_params = cv_params
     cv_compacted_params.dig(:resume, :basics, :profiles)&.each(&:compact_blank!)
+    cv_compacted_params.dig(:resume, :work)&.each(&:compact_blank!)
     cv_compacted_params
   end
 end

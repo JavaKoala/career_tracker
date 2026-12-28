@@ -18,6 +18,40 @@
                                 focus:border-blue-700' %>
     </li>
     <li>
+      <%= label_tag "location-#{index}", t(:location) %>
+      <%= text_field_tag 'curriculum_vitae[resume][work][][location]',
+                         work_history['location'],
+                         id: "location-#{index}",
+                         class: 'shadow
+                                 appearance-none
+                                 border
+                                 border-blue-500
+                                 rounded
+                                 w-full
+                                 py-2
+                                 px-3
+                                 leading-tight
+                                 bg-inherit
+                                 focus:border-blue-700' %>
+    </li>
+    <li>
+      <%= label_tag "description-#{index}", t(:description) %>
+      <%= text_field_tag 'curriculum_vitae[resume][work][][description]',
+                         work_history['description'],
+                         id: "description-#{index}",
+                         class: 'shadow
+                                 appearance-none
+                                 border
+                                 border-blue-500
+                                 rounded
+                                 w-full
+                                 py-2
+                                 px-3
+                                 leading-tight
+                                 bg-inherit
+                                 focus:border-blue-700' %>
+    </li>
+    <li>
       <%= label_tag "position-#{index}", t(:position) %>
       <%= text_field_tag 'curriculum_vitae[resume][work][][position]',
                          work_history['position'],
@@ -33,6 +67,102 @@
                                  leading-tight
                                  bg-inherit
                                  focus:border-blue-700' %>
+    </li>
+    <li>
+      <%= label_tag "url-#{index}", t(:url) %>
+      <%= url_field_tag 'curriculum_vitae[resume][work][][url]',
+                         work_history['url'],
+                         id: "url-#{index}",
+                         class: 'shadow
+                                 appearance-none
+                                 border
+                                 border-blue-500
+                                 rounded
+                                 w-full
+                                 py-2
+                                 px-3
+                                 leading-tight
+                                 bg-inherit
+                                 focus:border-blue-700' %>
+    </li>
+    <li>
+      <%= label_tag "startDate-#{index}", t(:start_date) %>
+      <%= date_field_tag 'curriculum_vitae[resume][work][][startDate]',
+                          work_history['startDate'],
+                          id: "startDate-#{index}",
+                          class: 'shadow
+                                  appearance-none
+                                  border
+                                  border-blue-500
+                                  rounded
+                                  w-full
+                                  py-2
+                                  px-3
+                                  leading-tight
+                                  bg-inherit
+                                  focus:border-blue-700' %>
+    </li>
+    <li>
+      <%= label_tag "endDate-#{index}", t(:end_date) %>
+      <%= date_field_tag 'curriculum_vitae[resume][work][][endDate]',
+                          work_history['endDate'],
+                          id: "endDate-#{index}",
+                          class: 'shadow
+                                  appearance-none
+                                  border
+                                  border-blue-500
+                                  rounded
+                                  w-full
+                                  py-2
+                                  px-3
+                                  leading-tight
+                                  bg-inherit
+                                  focus:border-blue-700' %>
+    </li>
+    <li>
+      <%= label_tag "summary-#{index}", t(:summary) %>
+      <%= textarea_tag 'curriculum_vitae[resume][work][][summary]',
+                        work_history['summary'],
+                        id: "summary-#{index}",
+                        class: 'shadow
+                                appearance-none
+                                border
+                                border-blue-500
+                                rounded
+                                w-full
+                                py-2
+                                px-3
+                                leading-tight
+                                bg-inherit
+                                focus:border-blue-700' %>
+    </li>
+    <li data-controller="nested-json" data-nested-json-placeholder-value="new-highlight" class="ml-2 mt-2">
+      <h3 class="font-semibold"><%= t(:highlights) %></h3>
+      <%= form.fields_for :highlights do |work_highlight| %>
+        <div data-nested-json-target="container">
+          <% work_history['highlights']&.each do |highlight| %>
+            <%= render 'work_highlight_fields', form: work_highlight, index: SecureRandom.uuid, highlight: highlight %>
+          <% end %>
+        </div>
+
+        <template data-nested-json-target="template">
+          <%= render 'work_highlight_fields', form: work_highlight, index: 'new-highlight', highlight: "" %>
+        </template>
+      <% end %>
+
+      <button type="button"
+              data-action="nested-json#add"
+              class="rounded-md
+                    mt-2
+                    px-3.5 py-1
+                    bg-green-600
+                    hover:bg-green-500
+                    text-white
+                    inline-block
+                    font-medium
+                    cursor-pointer">
+              <%= t(:add_work_highlight) %>
+      </button>
     </li>
   </ul>
   <button type="button"

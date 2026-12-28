@@ -2,14 +2,13 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["container", "template"]
+  static values = { placeholder: { type: String, default: "new-item" } }
 
   add(event) {
     event.preventDefault()
 
-    let content = this.templateTarget.innerHTML
-
     const uniqueId = crypto.randomUUID()
-    content = content.replace(/new-item/g, uniqueId)
+    const content = this.templateTarget.innerHTML.replaceAll(this.placeholderValue, uniqueId)
 
     this.containerTarget.insertAdjacentHTML("beforeend", content)
   }

@@ -46,6 +46,7 @@ en:
   add_position: 'Add position'
   add_profile: 'Add profile'
   add_question: 'Add question'
+  add_work_highlight: 'Add work highlight'
   ai_temperature: "AI Temperature:"
   ai_file: "AI file"
   all_applications: "All applications"
@@ -96,6 +97,7 @@ en:
   edit: "Edit"
   email: "Email"
   email_address: "Email address"
+  end_date: "End date"
   enter_email: "Enter your email address"
   enter_password: "Enter your password"
   existing_interviewer: "Existing interviewer"
@@ -107,6 +109,8 @@ en:
   generate_cover_letter_with_ai: "Generate cover letter with AI"
   generate_interview_questions_with_ai: "Generate interview questions with AI"
   hello: "Hello world"
+  highlights: "Highlights"
+  highlight: "Highlight"
   home: "Home"
   hybrid: "Hybrid"
   image: "Image"
@@ -170,6 +174,7 @@ en:
   sign_out: "Sign out"
   source: "Source"
   state: "State"
+  start_date: "Start date"
   steps_due_today: "Steps due today"
   summary: "Summary"
   try_again_later: "Try again later."
