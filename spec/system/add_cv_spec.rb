@@ -35,6 +35,10 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
   let(:work_history_start_date2) { Faker::Date.in_date_period } # rubocop:disable RSpec/IndexedLet
   let(:work_history_end_date2) { Faker::Date.in_date_period } # rubocop:disable RSpec/IndexedLet
   let(:work_history_end_summary2) { Faker::Lorem.paragraph(sentence_count: 2) } # rubocop:disable RSpec/IndexedLet
+  let(:work_highlight1) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
+  let(:work_highlight2) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
+  let(:work_highlight3) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
+  let(:work_highlight4) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
 
   before do
     session = create(:session, user: user)
@@ -75,6 +79,10 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
     find('[name="curriculum_vitae[resume][work][][startDate]"]').set(work_history_start_date1.strftime('%m/%d/%Y'))
     find('[name="curriculum_vitae[resume][work][][endDate]"]').set(work_history_end_date1.strftime('%m/%d/%Y'))
     find('[name="curriculum_vitae[resume][work][][summary]"]').set(work_history_end_summary1)
+    click_on 'Add work highlight'
+    fill_in 'Highlight', with: work_highlight1
+    all(:link_or_button, 'Add work highlight').last.click
+    all('[name="curriculum_vitae[resume][work][][highlights][]"]')[1].set(work_highlight2)
     click_on 'Add position'
     all('[name="curriculum_vitae[resume][work][][name]"]')[1].set(work_history_name2)
     all('[name="curriculum_vitae[resume][work][][location]"]')[1].set(work_history_location2)
@@ -84,6 +92,13 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
     all('[name="curriculum_vitae[resume][work][][startDate]"]')[1].set(work_history_start_date2.strftime('%m/%d/%Y'))
     all('[name="curriculum_vitae[resume][work][][endDate]"]')[1].set(work_history_end_date2.strftime('%m/%d/%Y'))
     all('[name="curriculum_vitae[resume][work][][summary]"]')[1].set(work_history_end_summary2)
+    all(:link_or_button, 'Add work highlight').last.click
+    all('[name="curriculum_vitae[resume][work][][highlights][]"]')[2].set(work_highlight3)
+    all(:link_or_button, 'Add work highlight').last.click
+    all('[name="curriculum_vitae[resume][work][][highlights][]"]')[3].set(work_highlight4)
+
+    highlight_ids = all('[name="curriculum_vitae[resume][work][][highlights][]"]').pluck(:id)
+    expect(highlight_ids.uniq.size).to eq(4)
 
     expect do
       click_on 'Create resume'
@@ -116,6 +131,8 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
     expect(user.curriculum_vitae.resume['work'][0]['startDate']).to eq(work_history_start_date1.iso8601)
     expect(user.curriculum_vitae.resume['work'][0]['endDate']).to eq(work_history_end_date1.iso8601)
     expect(user.curriculum_vitae.resume['work'][0]['summary']).to eq(work_history_end_summary1)
+    expect(user.curriculum_vitae.resume['work'][0]['highlights'][0]).to eq(work_highlight1)
+    expect(user.curriculum_vitae.resume['work'][0]['highlights'][1]).to eq(work_highlight2)
     expect(user.curriculum_vitae.resume['work'][1]['name']).to eq(work_history_name2)
     expect(user.curriculum_vitae.resume['work'][1]['location']).to eq(work_history_location2)
     expect(user.curriculum_vitae.resume['work'][1]['description']).to eq(work_history_description2)
@@ -124,5 +141,7 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
     expect(user.curriculum_vitae.resume['work'][1]['startDate']).to eq(work_history_start_date2.iso8601)
     expect(user.curriculum_vitae.resume['work'][1]['endDate']).to eq(work_history_end_date2.iso8601)
     expect(user.curriculum_vitae.resume['work'][1]['summary']).to eq(work_history_end_summary2)
+    expect(user.curriculum_vitae.resume['work'][1]['highlights'][0]).to eq(work_highlight3)
+    expect(user.curriculum_vitae.resume['work'][1]['highlights'][1]).to eq(work_highlight4)
   end
 end

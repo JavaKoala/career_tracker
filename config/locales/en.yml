@@ -46,6 +46,7 @@ en:
   add_position: 'Add position'
   add_profile: 'Add profile'
   add_question: 'Add question'
+  add_work_highlight: 'Add work highlight'
   ai_temperature: "AI Temperature:"
   ai_file: "AI file"
   all_applications: "All applications"
