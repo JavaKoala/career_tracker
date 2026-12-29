@@ -40,6 +40,8 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
   let(:work_history_end_summary2) { Faker::Lorem.paragraph(sentence_count: 2) } # rubocop:disable RSpec/IndexedLet
   let(:work_highlight3) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
   let(:work_highlight4) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
+  let(:education_institution1) { Faker::University.name } # rubocop:disable RSpec/IndexedLet
+  let(:education_institution2) { Faker::University.name } # rubocop:disable RSpec/IndexedLet
 
   before do
     session = create(:session, user: user)
@@ -91,6 +93,9 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
     all('[name="curriculum_vitae[resume][work][][highlights][]"]')[6].set(work_highlight3)
     all(:link_or_button, 'Add work highlight').last.click
     all('[name="curriculum_vitae[resume][work][][highlights][]"]')[7].set(work_highlight4)
+    first('[name="curriculum_vitae[resume][education][][institution]"]').set(education_institution1)
+    click_on 'Add education'
+    all('[name="curriculum_vitae[resume][education][][institution]"]')[2].set(education_institution2)
     click_on 'Save'
 
     expect(page).to have_content('Updated resume')
@@ -131,5 +136,7 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
     expect(user.curriculum_vitae.resume['work'][2]['summary']).to eq(work_history_end_summary2)
     expect(user.curriculum_vitae.resume['work'][2]['highlights'][0]).to eq(work_highlight3)
     expect(user.curriculum_vitae.resume['work'][2]['highlights'][1]).to eq(work_highlight4)
+    expect(user.curriculum_vitae.resume['education'][0]['institution']).to eq(education_institution1)
+    expect(user.curriculum_vitae.resume['education'][2]['institution']).to eq(education_institution2)
   end
 end
