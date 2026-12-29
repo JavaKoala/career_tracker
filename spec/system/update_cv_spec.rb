@@ -42,8 +42,10 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
   let(:work_highlight4) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
   let(:education_institution1) { Faker::University.name } # rubocop:disable RSpec/IndexedLet
   let(:education_url1) { Faker::Internet.url(host: 'example.com') } # rubocop:disable RSpec/IndexedLet
+  let(:education_area1) { %w[Arts Science].sample } # rubocop:disable RSpec/IndexedLet
   let(:education_institution2) { Faker::University.name } # rubocop:disable RSpec/IndexedLet
   let(:education_url2) { Faker::Internet.url(host: 'example.com') } # rubocop:disable RSpec/IndexedLet
+  let(:education_area2) { %w[Arts Science].sample } # rubocop:disable RSpec/IndexedLet
 
   before do
     session = create(:session, user: user)
@@ -97,9 +99,11 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
     all('[name="curriculum_vitae[resume][work][][highlights][]"]')[7].set(work_highlight4)
     first('[name="curriculum_vitae[resume][education][][institution]"]').set(education_institution1)
     first('[name="curriculum_vitae[resume][education][][url]"]').set(education_url1)
+    first('[name="curriculum_vitae[resume][education][][area]"]').set(education_area1)
     click_on 'Add education'
     all('[name="curriculum_vitae[resume][education][][institution]"]')[2].set(education_institution2)
     all('[name="curriculum_vitae[resume][education][][url]"]')[2].set(education_url2)
+    all('[name="curriculum_vitae[resume][education][][area]"]')[2].set(education_area2)
     click_on 'Save'
 
     expect(page).to have_content('Updated resume')
@@ -142,7 +146,9 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
     expect(user.curriculum_vitae.resume['work'][2]['highlights'][1]).to eq(work_highlight4)
     expect(user.curriculum_vitae.resume['education'][0]['institution']).to eq(education_institution1)
     expect(user.curriculum_vitae.resume['education'][0]['url']).to eq(education_url1)
+    expect(user.curriculum_vitae.resume['education'][0]['area']).to eq(education_area1)
     expect(user.curriculum_vitae.resume['education'][2]['institution']).to eq(education_institution2)
     expect(user.curriculum_vitae.resume['education'][2]['url']).to eq(education_url2)
+    expect(user.curriculum_vitae.resume['education'][2]['area']).to eq(education_area2)
   end
 end

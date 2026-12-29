@@ -45,7 +45,7 @@ class CurriculumVitaesController < ApplicationController
                              }, profiles: [%i[network username url]]],
                     work: [[:name, :location, :description, :position, :url, :startDate, :endDate, :summary,
                             { highlights: [] }]],
-                    education: [%i[institution url]]
+                    education: [%i[institution url area]]
                   } })
   end
 

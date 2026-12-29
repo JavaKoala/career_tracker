@@ -60,11 +60,13 @@ FactoryBot.define do
           'education' => [
             {
               'institution' => Faker::University.name,
-              'url' => Faker::Internet.url(host: 'example.com')
+              'url' => Faker::Internet.url(host: 'example.com'),
+              'area' => %w[Arts Science].sample
             },
             {
               'institution' => Faker::University.name,
-              'url' => Faker::Internet.url(host: 'example.com')
+              'url' => Faker::Internet.url(host: 'example.com'),
+              'area' => %w[Arts Science].sample
             }
           ]
         }

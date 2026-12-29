@@ -62,11 +62,13 @@ RSpec.describe 'CurriculumVitaes', type: :request do
           education: [
             {
               institution: 'Harvard',
-              url: 'http://facebook.example.com'
+              url: 'http://facebook.example.com',
+              area: 'Arts'
             },
             {
               institution: 'Yale',
-              url: ''
+              url: '',
+              area: 'Science'
             }
           ]
         }
