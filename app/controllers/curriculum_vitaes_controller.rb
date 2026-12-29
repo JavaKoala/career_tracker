@@ -45,7 +45,7 @@ class CurriculumVitaesController < ApplicationController
                              }, profiles: [%i[network username url]]],
                     work: [[:name, :location, :description, :position, :url, :startDate, :endDate, :summary,
                             { highlights: [] }]],
-                    education: [%i[institution]]
+                    education: [%i[institution url]]
                   } })
   end
 
@@ -59,6 +59,7 @@ class CurriculumVitaesController < ApplicationController
     cv_compacted_params = cv_params
     cv_compacted_params.dig(:resume, :basics, :profiles)&.each(&:compact_blank!)
     cv_compacted_params.dig(:resume, :work)&.each(&:compact_blank!)
+    cv_compacted_params.dig(:resume, :education)&.each(&:compact_blank!)
     cv_compacted_params
   end
 end

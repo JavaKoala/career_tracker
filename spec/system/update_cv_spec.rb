@@ -41,7 +41,9 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
   let(:work_highlight3) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
   let(:work_highlight4) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
   let(:education_institution1) { Faker::University.name } # rubocop:disable RSpec/IndexedLet
+  let(:education_url1) { Faker::Internet.url(host: 'example.com') } # rubocop:disable RSpec/IndexedLet
   let(:education_institution2) { Faker::University.name } # rubocop:disable RSpec/IndexedLet
+  let(:education_url2) { Faker::Internet.url(host: 'example.com') } # rubocop:disable RSpec/IndexedLet
 
   before do
     session = create(:session, user: user)
@@ -94,8 +96,10 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
     all(:link_or_button, 'Add work highlight').last.click
     all('[name="curriculum_vitae[resume][work][][highlights][]"]')[7].set(work_highlight4)
     first('[name="curriculum_vitae[resume][education][][institution]"]').set(education_institution1)
+    first('[name="curriculum_vitae[resume][education][][url]"]').set(education_url1)
     click_on 'Add education'
     all('[name="curriculum_vitae[resume][education][][institution]"]')[2].set(education_institution2)
+    all('[name="curriculum_vitae[resume][education][][url]"]')[2].set(education_url2)
     click_on 'Save'
 
     expect(page).to have_content('Updated resume')
@@ -137,6 +141,8 @@ RSpec.describe 'Update CV', type: :system do # rubocop:disable RSpec/MultipleMem
     expect(user.curriculum_vitae.resume['work'][2]['highlights'][0]).to eq(work_highlight3)
     expect(user.curriculum_vitae.resume['work'][2]['highlights'][1]).to eq(work_highlight4)
     expect(user.curriculum_vitae.resume['education'][0]['institution']).to eq(education_institution1)
+    expect(user.curriculum_vitae.resume['education'][0]['url']).to eq(education_url1)
     expect(user.curriculum_vitae.resume['education'][2]['institution']).to eq(education_institution2)
+    expect(user.curriculum_vitae.resume['education'][2]['url']).to eq(education_url2)
   end
 end

@@ -59,10 +59,12 @@ FactoryBot.define do
           ],
           'education' => [
             {
-              'institution' => Faker::University.name
+              'institution' => Faker::University.name,
+              'url' => Faker::Internet.url(host: 'example.com')
             },
             {
-              'institution' => Faker::University.name
+              'institution' => Faker::University.name,
+              'url' => Faker::Internet.url(host: 'example.com')
             }
           ]
         }
