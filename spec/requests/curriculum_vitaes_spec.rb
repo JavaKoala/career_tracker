@@ -58,6 +58,14 @@ RSpec.describe 'CurriculumVitaes', type: :request do
               summary: 'Position summary 1',
               highlights: []
             }
+          ],
+          education: [
+            {
+              institution: 'Harvard'
+            },
+            {
+              institution: 'Yale'
+            }
           ]
         }
       }

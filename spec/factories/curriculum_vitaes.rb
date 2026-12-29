@@ -56,6 +56,14 @@ FactoryBot.define do
               'summary' => Faker::Lorem.paragraph(sentence_count: 2),
               'highlights' => Faker::Lorem.sentences
             }
+          ],
+          'education' => [
+            {
+              'institution' => Faker::University.name
+            },
+            {
+              'institution' => Faker::University.name
+            }
           ]
         }
       end

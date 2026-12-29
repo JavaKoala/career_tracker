@@ -154,6 +154,38 @@
                   <%= t(:add_position) %>
           </button>
         </li>
+        <li data-controller="nested-json" class="ml-2 mt-2">
+          <h3 class="font-semibold"><%= t(:education) %></h3>
+          <%= resume_form.fields_for :education do |education| %>
+            <div data-nested-json-target="container">
+              <% @cv.resume&.dig('education')&.each do |education_history| %>
+                <%= render "education_fields", form: education, index: SecureRandom.uuid, education_history: education_history %>
+              <% end %>
+            </div>
+
+            <template data-nested-json-target="template">
+              <%= render "education_fields", form: education, index: "new-item", education_history:
+                {
+                  'institution' => ''
+                }
+              %>
+            </template>
+          <% end %>
+
+          <button type="button"
+                  data-action="nested-json#add"
+                  class="rounded-md
+                        mt-2
+                        px-3.5 py-1
+                        bg-green-600
+                        hover:bg-green-500
+                        text-white
+                        inline-block
+                        font-medium
+                        cursor-pointer">
+                  <%= t(:add_education) %>
+          </button>
+        </li>
     <% end %>
   </ul>
 </div>

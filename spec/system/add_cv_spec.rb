@@ -39,6 +39,8 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
   let(:work_history_end_summary2) { Faker::Lorem.paragraph(sentence_count: 2) } # rubocop:disable RSpec/IndexedLet
   let(:work_highlight3) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
   let(:work_highlight4) { Faker::Lorem.sentence } # rubocop:disable RSpec/IndexedLet
+  let(:education_institution1) { Faker::University.name } # rubocop:disable RSpec/IndexedLet
+  let(:education_institution2) { Faker::University.name } # rubocop:disable RSpec/IndexedLet
 
   before do
     session = create(:session, user: user)
@@ -96,6 +98,10 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
     all('[name="curriculum_vitae[resume][work][][highlights][]"]')[2].set(work_highlight3)
     all(:link_or_button, 'Add work highlight').last.click
     all('[name="curriculum_vitae[resume][work][][highlights][]"]')[3].set(work_highlight4)
+    click_on 'Add education'
+    fill_in 'Institution', with: education_institution1
+    click_on 'Add education'
+    all('[name="curriculum_vitae[resume][education][][institution]"]')[1].set(education_institution2)
 
     highlight_ids = all('[name="curriculum_vitae[resume][work][][highlights][]"]').pluck(:id)
     expect(highlight_ids.uniq.size).to eq(4)
@@ -143,5 +149,7 @@ RSpec.describe 'Add CV', type: :system do # rubocop:disable RSpec/MultipleMemoiz
     expect(user.curriculum_vitae.resume['work'][1]['summary']).to eq(work_history_end_summary2)
     expect(user.curriculum_vitae.resume['work'][1]['highlights'][0]).to eq(work_highlight3)
     expect(user.curriculum_vitae.resume['work'][1]['highlights'][1]).to eq(work_highlight4)
+    expect(user.curriculum_vitae.resume['education'][0]['institution']).to eq(education_institution1)
+    expect(user.curriculum_vitae.resume['education'][1]['institution']).to eq(education_institution2)
   end
 end

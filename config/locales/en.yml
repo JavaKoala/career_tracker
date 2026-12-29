@@ -37,6 +37,7 @@ en:
   add: "Add"
   add_application: 'Add application'
   add_company: 'Add company'
+  add_education: 'Add education'
   add_existing: "Add existing"
   add_interview: 'Add interview'
   add_interviewer: 'Add interviewer'
@@ -95,6 +96,7 @@ en:
   download_job_applications: "Download job applications"
   due: "Due"
   edit: "Edit"
+  education: "Education"
   email: "Email"
   email_address: "Email address"
   end_date: "End date"
@@ -115,6 +117,7 @@ en:
   hybrid: "Hybrid"
   image: "Image"
   inactive: "Inactive"
+  institution: "Institution"
   interviwer: "Interviewer"
   interviewer_not_found: "Interviewer not found"
   interviewers: "Interviewers"
